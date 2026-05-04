@@ -1,0 +1,50 @@
+{% extends 'studentapp/base.html' %}
+{% block title %}Departments - DBMS{% endblock %}
+{% block page_title %}Departments{% endblock %}
+{% block breadcrumb %}Home / Departments{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+  <a href="{% url 'dept_add' %}" class="btn btn-success">+ Add Department</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+  {% for dept in departments %}
+  <div class="card" style="position: relative; overflow: hidden;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2));"></div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+      <div>
+        <span style="font-family: var(--mono); font-size: 12px; color: var(--accent);">{{ dept.code }}</span>
+        <h3 style="font-size: 16px; margin-top: 4px;">{{ dept.name }}</h3>
+      </div>
+      <span style="font-size: 28px; background: rgba(108,99,255,.1); width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center;">🏛️</span>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--surface); border-radius: 8px; margin-bottom: 16px;">
+      <div>
+        <div style="font-size: 24px; font-weight: 700; font-family: var(--mono);">{{ dept.student_count }}</div>
+        <div style="font-size: 11px; color: var(--muted);">Students</div>
+      </div>
+      {% if dept.hod %}
+      <div style="text-align: right;">
+        <div style="font-size: 13px; font-weight: 500;">{{ dept.hod }}</div>
+        <div style="font-size: 11px; color: var(--muted);">HOD</div>
+      </div>
+      {% endif %}
+    </div>
+
+    <div style="display: flex; gap: 8px;">
+      <a href="{% url 'student_list' %}?dept={{ dept.id }}" class="btn btn-outline btn-sm" style="flex: 1; justify-content: center;">View Students</a>
+      <a href="{% url 'dept_edit' dept.pk %}" class="btn btn-primary btn-sm">✏️</a>
+      <a href="{% url 'dept_delete' dept.pk %}" class="btn btn-danger btn-sm">🗑</a>
+    </div>
+  </div>
+  {% empty %}
+  <div style="grid-column: 1/-1; text-align: center; padding: 60px; color: var(--muted);">
+    <div style="font-size: 48px; margin-bottom: 12px;">🏛️</div>
+    <div>No departments yet.</div>
+    <a href="{% url 'dept_add' %}" class="btn btn-success" style="margin-top: 12px;">Add First Department</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
